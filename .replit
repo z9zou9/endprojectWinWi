@@ -1,4 +1,4 @@
-modules = ["nodejs-24"]
+modules = ["nodejs-24", "postgresql-16"]
 
 [deployment]
 router = "application"
@@ -53,3 +53,6 @@ PIXYLABS_API_KEY = "e8471bb8-b345-405b-943a-a7cdc25a1d28"
 PIXYLABS_PUBLISHER_ID = "266"
 ZADFLY_API_KEY = "EG03BZmsc8MBhDTFgI8v"
 ZADFLY_SECRET_KEY = "4nnD4KG9kHslErc"
+
+[nix]
+channel = "stable-25_05"
