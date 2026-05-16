@@ -430,6 +430,8 @@ export interface AdminWithdrawalListResponse {
   total: number;
   page: number;
   limit: number;
+  /** Sum of all pending withdrawal amounts across all pages */
+  totalPendingValue: number;
 }
 
 export type UpdateWithdrawalStatusRequestStatus = typeof UpdateWithdrawalStatusRequestStatus[keyof typeof UpdateWithdrawalStatusRequestStatus];

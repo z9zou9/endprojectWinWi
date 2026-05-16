@@ -415,6 +415,12 @@ router.get("/admin/withdrawals", async (req: Request, res: Response) => {
 
   const [{ value: total }] = await db.select({ value: count() }).from(withdrawalsTable).where(and(...conditions));
 
+  // Always compute the true pending sum across ALL rows (not just this page)
+  const [{ pendingSum }] = await db
+    .select({ pendingSum: sql<string>`COALESCE(SUM(${withdrawalsTable.amount}), 0)` })
+    .from(withdrawalsTable)
+    .where(eq(withdrawalsTable.status, "pending"));
+
   res.json({
     items: items.map((w) => ({
       ...w,
@@ -423,6 +429,7 @@ router.get("/admin/withdrawals", async (req: Request, res: Response) => {
     total,
     page,
     limit,
+    totalPendingValue: parseFloat(pendingSum),
   });
 });
 

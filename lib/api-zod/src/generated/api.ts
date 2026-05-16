@@ -518,7 +518,8 @@ export const AdminListWithdrawalsResponse = zod.object({
 })),
   "total": zod.number(),
   "page": zod.number(),
-  "limit": zod.number()
+  "limit": zod.number(),
+  "totalPendingValue": zod.number().describe('Sum of all pending withdrawal amounts across all pages')
 })
 
 

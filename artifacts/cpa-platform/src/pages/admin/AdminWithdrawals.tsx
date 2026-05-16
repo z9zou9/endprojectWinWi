@@ -511,7 +511,8 @@ export default function AdminWithdrawals() {
 
   const allItems = data?.items ?? [];
   const pendingItems  = allItems.filter(r => r.status === "pending");
-  const pendingTotal  = pendingItems.reduce((s, r) => s + r.amount, 0);
+  // Use server-computed sum (covers all pages) — fall back to client-side if unavailable
+  const pendingTotal  = data?.totalPendingValue ?? pendingItems.reduce((s, r) => s + r.amount, 0);
   const largeCount    = pendingItems.filter(r => r.amount >= 50).length;
 
   const multiAcctGroups = useMemo(() => {

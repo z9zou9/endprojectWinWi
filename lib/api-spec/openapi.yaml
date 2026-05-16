@@ -1389,7 +1389,7 @@ components:
 
     AdminWithdrawalListResponse:
       type: object
-      required: [items, total, page, limit]
+      required: [items, total, page, limit, totalPendingValue]
       properties:
         items:
           type: array
@@ -1401,6 +1401,9 @@ components:
           type: integer
         limit:
           type: integer
+        totalPendingValue:
+          type: number
+          description: Sum of all pending withdrawal amounts across all pages
 
     AdminWithdrawalItem:
       type: object
