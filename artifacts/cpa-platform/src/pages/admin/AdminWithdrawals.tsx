@@ -456,7 +456,7 @@ export default function AdminWithdrawals() {
   const [searchQuery, setSearchQuery]   = useState("");
   const [multiAccountKey, setMultiAccountKey] = useState<string | null>(null);
 
-  const { data, isLoading } = useAdminListWithdrawals({ limit: 200 });
+  const { data, isLoading } = useAdminListWithdrawals({ limit: 1000 });
   const updateStatus = useAdminUpdateWithdrawalStatus();
   const [reviewId, setReviewId] = useState<number | null>(null);
 

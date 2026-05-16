@@ -388,7 +388,7 @@ router.get("/admin/withdrawals", async (req: Request, res: Response) => {
   if (!(await requireAdmin(req, res))) return;
 
   const page = Math.max(1, parseInt(String(req.query.page ?? "1")));
-  const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit ?? "50"))));
+  const limit = Math.min(1000, Math.max(1, parseInt(String(req.query.limit ?? "50"))));
   const offset = (page - 1) * limit;
   const statusFilter = req.query.status as string | undefined;
 
